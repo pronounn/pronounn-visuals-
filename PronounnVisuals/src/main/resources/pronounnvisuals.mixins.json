@@ -1,2 +1,2 @@
 { "required": true, "package": "pl.pronounn.mixin", "compatibilityLevel": "JAVA_21",
-  "client": ["GameRendererMixin"], "injectors": { "defaultRequire": 1 } }
+  "client": ["GameRendererMixin", "HandMixin", "CrosshairMixin", "ObrazMixin"], "injectors": { "defaultRequire": 1 } }
