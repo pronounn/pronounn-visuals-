@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1, "id": "pronounnvisuals", "version": "2.1", "name": "PRONOUNN VISUALS",
+  "schemaVersion": 1, "id": "pronounnvisuals", "version": "2.3", "name": "PRONOUNN VISUALS",
   "environment": "client",
   "entrypoints": { "client": ["pl.pronounn.Visuals"] },
   "mixins": ["pronounnvisuals.mixins.json"],

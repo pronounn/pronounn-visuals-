@@ -20,7 +20,7 @@ public class HandMixin {
         float strona = hand == Hand.MAIN_HAND ? 1 : -1;
         matrices.push();
         matrices.translate(strona * (Opcja.REKA_X.i - 5) * 0.1f, (Opcja.REKA_Y.i - 5) * 0.1f, -(Opcja.REKA_Z.i - 3) * 0.1f);
-        float s = 0.5f + Opcja.REKA_SKALA.i * 0.25f;
+        float s = Integer.parseInt(Opcja.ITEM.wartosc().replace("%", "")) / 100f;
         // skalowanie wokół miejsca, w którym trzymana jest ręka
         matrices.translate(strona * 0.56f, -0.52f, -0.72f);
         matrices.scale(s, s, s);

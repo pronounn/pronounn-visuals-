@@ -19,15 +19,17 @@ public class MenuScreen extends Screen {
         super.render(ctx, mx, my, delta);
         ctx.drawCenteredTextWithShadow(textRenderer, "PRONOUNN VISUALS", width / 2, 24, Visuals.kolor());
         ctx.drawCenteredTextWithShadow(textRenderer, "LPM: dalej   PPM: wstecz", width / 2, 36, 0xFFAAAAAA);
+        Rysuj.okragly(ctx, width - 94, height - 26, width - 6, height - 6, 8, naPrzycisku(mx, my) ? Visuals.kolor() : 0xD0111118);
+        ctx.drawCenteredTextWithShadow(textRenderer, "✎ Edytor HUD", width - 50, height - 20, 0xFFFFFFFF);
         for (int g = 0; g < GRUPY.length; g++) {
             int x = kolumna(g), y = 50;
-            ctx.fill(x, y, x + 104, y + 16, Visuals.kolor());
+            Rysuj.okragly(ctx, x, y, x + 104, y + 16, 6, Visuals.kolor());
             ctx.drawCenteredTextWithShadow(textRenderer, GRUPY[g], x + 52, y + 4, 0xFFFFFFFF);
             for (Opcja o : Opcja.values()) {
                 if (!o.grupa.equals(GRUPY[g])) continue;
                 y += 17;
                 boolean nad = mx >= x && mx < x + 104 && my >= y && my < y + 16;
-                ctx.fill(x, y, x + 104, y + 16, nad ? 0xE0333344 : 0xD0111118);
+                Rysuj.okragly(ctx, x, y, x + 104, y + 16, 6, nad ? 0xE0333344 : 0xD0111118);
                 ctx.drawTextWithShadow(textRenderer, o.nazwa, x + 4, y + 4, 0xFFFFFFFF);
                 String v = o.wartosc();
                 ctx.drawTextWithShadow(textRenderer, v, x + 100 - textRenderer.getWidth(v), y + 4,
@@ -36,10 +38,17 @@ public class MenuScreen extends Screen {
         }
     }
 
+    private boolean naPrzycisku(double mx, double my) { return mx >= width - 94 && my >= height - 26; }
+
     private int kolumna(int g) { return width / 2 - 214 + g * 108; }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (naPrzycisku(mx, my)) {
+            Visuals.zapisz();
+            client.setScreen(new HudEditor());
+            return true;
+        }
         for (int g = 0; g < GRUPY.length; g++) {
             int x = kolumna(g), y = 50;
             for (Opcja o : Opcja.values()) {
