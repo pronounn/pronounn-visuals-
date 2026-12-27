@@ -21,6 +21,8 @@ public class MenuScreen extends Screen {
         ctx.drawCenteredTextWithShadow(textRenderer, "LPM: dalej   PPM: wstecz", width / 2, 36, 0xFFAAAAAA);
         Rysuj.okragly(ctx, width - 94, height - 26, width - 6, height - 6, 8, naPrzycisku(mx, my) ? Visuals.kolor() : 0xD0111118);
         ctx.drawCenteredTextWithShadow(textRenderer, "✎ Edytor HUD", width - 50, height - 20, 0xFFFFFFFF);
+        Rysuj.okragly(ctx, 6, height - 26, 94, height - 6, 8, naBoost(mx, my) ? Visuals.kolor() : 0xD0111118);
+        ctx.drawCenteredTextWithShadow(textRenderer, boost ? "Włączono ✔" : "⚡ FPS Boost", 50, height - 20, 0xFFFFFFFF);
         for (int g = 0; g < GRUPY.length; g++) {
             int x = kolumna(g), y = 50;
             Rysuj.okragly(ctx, x, y, x + 104, y + 16, 6, Visuals.kolor());
@@ -38,12 +40,21 @@ public class MenuScreen extends Screen {
         }
     }
 
+    private boolean boost;
+
+    private boolean naBoost(double mx, double my) { return mx >= 6 && mx < 94 && my >= height - 26; }
+
     private boolean naPrzycisku(double mx, double my) { return mx >= width - 94 && my >= height - 26; }
 
     private int kolumna(int g) { return width / 2 - 214 + g * 108; }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (naBoost(mx, my)) {
+            Boost.wlacz(client);
+            boost = true;
+            return true;
+        }
         if (naPrzycisku(mx, my)) {
             Visuals.zapisz();
             client.setScreen(new HudEditor());

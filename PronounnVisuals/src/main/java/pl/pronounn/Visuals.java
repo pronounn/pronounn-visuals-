@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.util.ActionResult;
 import net.fabricmc.loader.api.FabricLoader;
@@ -41,6 +42,7 @@ public class Visuals implements ClientModInitializer {
             if (swiat.isClient) Hud.walka(cel);
             return ActionResult.PASS;
         });
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(Efekty::rysuj);
         HudRenderCallback.EVENT.register((ctx, tick) -> hud(ctx));
     }
 

@@ -17,7 +17,8 @@ public enum Opcja {
     KOLOR("Styl", "Kolor", 0, "różowy","fiolet","niebieski","błękit","zielony","żółty","czerwony","biały","tęcza"),
     TLO("Styl", "Tło HUD", 1),
     CELOWNIK("Styl", "Celownik", 0, "zwykły","plus","kropka","ramka"),
-    CEL_ROZMIAR("Styl", "Rozmiar cel.", 1, "2","4","6","8");
+    CEL_ROZMIAR("Styl", "Rozmiar cel.", 1, "2","4","6","8"),
+    AUREOLA("Styl", "Aureola", 1), CZASTKI("Styl", "Cząsteczki", 1);
 
     public final String grupa, nazwa;
     public final String[] wartosci;

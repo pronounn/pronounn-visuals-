@@ -99,6 +99,10 @@ public enum Hud {
         }
     }
 
+    public static java.util.Set<PlayerEntity> walczacy() { return WALKA.keySet(); }
+
+    private static final Map<String, Float> PASKI = new java.util.HashMap<>();
+
     public static void tick(MinecraftClient mc) {
         if (mc.player == null || !mc.player.isAlive()) {
             WALKA.clear();
@@ -125,7 +129,10 @@ public enum Hud {
     }
 
     private void panel(DrawContext ctx, MinecraftClient mc, int y, String nazwa, float hp, float max) {
-        float ile = Math.max(0, Math.min(1, hp / max));
+        float cel = Math.max(0, Math.min(1, hp / max));
+        float ile = PASKI.getOrDefault(nazwa, cel);
+        ile += (cel - ile) * 0.12f; // płynna animacja paska
+        PASKI.put(nazwa, ile);
         String serca = String.format("%.1f ❤", hp / 2);
         Rysuj.okragly(ctx, 0, y, szer, y + 32, 7, 0xC0101018);
         ctx.drawTextWithShadow(mc.textRenderer, nazwa, 8, y + 7, 0xFFFFFFFF);
