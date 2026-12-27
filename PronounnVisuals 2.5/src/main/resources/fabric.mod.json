@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1, "id": "pronounnvisuals", "version": "2.5", "name": "PRONOUNN VISUALS",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.pronounn.Visuals"] },
+  "mixins": ["pronounnvisuals.mixins.json"],
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*" }
+}
